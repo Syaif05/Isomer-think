@@ -1,0 +1,38 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; /* Font lebih modern */
+  }
+  
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f0f4ff; /* Background halaman lebih terang/bersih */
+  }
+}
+
+@layer utilities {
+  /* Premium Glass Effect (Lebih Jernih) */
+  .glass-premium {
+    @apply bg-white/80 backdrop-blur-xl border border-white/60 shadow-lg;
+  }
+  
+  /* Sidebar Gradient (Biru Royal - Ungu) */
+  .sidebar-gradient {
+    background: linear-gradient(180deg, #2563eb 0%, #4f46e5 100%);
+  }
+
+  /* Background Mesh Halus untuk Body */
+  .isomer-bg {
+    background: 
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(250, 204, 21, 0.1) 0px, transparent 50%),
+      #f8fafc;
+  }
+}
