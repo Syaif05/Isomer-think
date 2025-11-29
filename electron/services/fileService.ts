@@ -1,13 +1,13 @@
+// electron/services/fileService.ts
 import { dialog } from 'electron'
 import { prisma } from './database'
 import path from 'node:path'
 
 export const fileService = {
-  // 1. Buka Dialog Pilih File
   selectFile: async () => {
     const result = await dialog.showOpenDialog({
       properties: ['openFile'],
-      filters: [{ name: 'Documents', extensions: ['pdf', 'docx', 'pptx', 'txt', 'png', 'jpg'] }]
+      filters: [{ name: 'Documents', extensions: ['pdf', 'docx', 'pptx', 'txt', 'png', 'jpg', 'jpeg'] }]
     })
     
     if (result.canceled || result.filePaths.length === 0) return null
@@ -18,27 +18,27 @@ export const fileService = {
     return { path: filePath, name: fileName }
   },
 
-  // 2. Simpan Info File ke Database
-  addFileRecord: async (subjectId: string, filePath: string, fileName: string) => {
+  addFileRecord: async (subjectId: string, filePath: string, fileName: string, syllabusItemId?: string, taskId?: string) => {
     return await prisma.fileResource.create({
       data: {
         subjectId,
         path: filePath,
         name: fileName,
-        type: path.extname(fileName).replace('.', '').toUpperCase()
+        type: path.extname(fileName).replace('.', '').toUpperCase(),
+        syllabusItemId: syllabusItemId || null,
+        taskId: taskId || null
       }
     })
   },
 
-  // 3. Ambil File per Subject
   getFilesBySubject: async (subjectId: string) => {
     return await prisma.fileResource.findMany({
       where: { subjectId },
+      include: { syllabusItem: true },
       orderBy: { createdAt: 'desc' }
     })
   },
   
-  // 4. Buka File (Launch)
   openFile: async (filePath: string) => {
     const { shell } = await import('electron')
     await shell.openPath(filePath)

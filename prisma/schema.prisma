@@ -8,9 +8,6 @@ datasource db {
   url      = "file:./dev.db"
 }
 
-// ... (Model Container, Subject, FileResource, Task, Note, StudySession BIARKAN TETAP ADA) ...
-// (Copy paste saja model-model sebelumnya agar tidak hilang, atau tambahkan Project di bawah ini)
-
 model Container {
   id        String    @id @default(uuid())
   title     String
@@ -27,6 +24,7 @@ model Subject {
   lecturer    String?
   room        String?
   schedule    String?
+  startDate   DateTime?
   color       String         @default("blue")
   containerId String
   container   Container      @relation(fields: [containerId], references: [id], onDelete: Cascade)
@@ -34,31 +32,54 @@ model Subject {
   tasks       Task[]
   notes       Note[]
   sessions    StudySession[]
+  grades      GradeComponent[]
+  syllabus    SyllabusItem[]
+  flashcards  Flashcard[]
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
 }
 
+model Flashcard {
+  id             String        @id @default(uuid())
+  question       String
+  answer         String
+  subjectId      String
+  subject        Subject       @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  syllabusItemId String?
+  syllabusItem   SyllabusItem? @relation(fields: [syllabusItemId], references: [id])
+  createdAt      DateTime      @default(now())
+}
+
 model FileResource {
-  id        String   @id @default(uuid())
-  name      String
-  path      String
-  type      String   @default("FILE")
-  size      Int      @default(0)
-  subjectId String
-  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
+  id             String        @id @default(uuid())
+  name           String
+  path           String
+  type           String        @default("FILE")
+  size           Int           @default(0)
+  subjectId      String
+  subject        Subject       @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  syllabusItemId String?
+  syllabusItem   SyllabusItem? @relation(fields: [syllabusItemId], references: [id])
+  taskId         String?
+  task           Task?         @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
 }
 
 model Task {
-  id          String    @id @default(uuid())
-  title       String
-  status      String    @default("TODO")
-  priority    String    @default("MEDIUM")
-  deadline    DateTime?
-  subjectId   String
-  subject     Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id             String        @id @default(uuid())
+  title          String
+  description    String?
+  status         String        @default("TODO")
+  priority       String        @default("MEDIUM")
+  startDate      DateTime?
+  deadline       DateTime?
+  subjectId      String
+  subject        Subject       @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  syllabusItemId String?
+  syllabusItem   SyllabusItem? @relation(fields: [syllabusItemId], references: [id])
+  files          FileResource[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 }
 
 model Note {
@@ -79,14 +100,36 @@ model StudySession {
   createdAt DateTime @default(now())
 }
 
-// Model Baru: Project Portofolio
 model Project {
   id          String   @id @default(uuid())
   title       String
   description String?
-  status      String   @default("PLANNING") // PLANNING, IN_PROGRESS, COMPLETED
-  techStack   String?  // Contoh: "React, Node.js"
-  repoUrl     String?  // Link GitHub
+  status      String   @default("PLANNING")
+  techStack   String?
+  repoUrl     String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model GradeComponent {
+  id        String   @id @default(uuid())
+  name      String
+  weight    Float
+  score     Float
+  subjectId String
+  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+}
+
+model SyllabusItem {
+  id          String    @id @default(uuid())
+  week        Int
+  topic       String
+  isCompleted Boolean   @default(false)
+  date        DateTime?
+  room        String?
+  subjectId   String
+  subject     Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  tasks       Task[]
+  files       FileResource[]
+  flashcards  Flashcard[]
 }

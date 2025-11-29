@@ -1,73 +1,97 @@
-# React + TypeScript + Vite
+# Isomer Think 🧠
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **"Meja Belajar Digital" untuk Mahasiswa Modern.**
+> Kelola kuliah, tugas, materi, dan karir dalam satu aplikasi desktop yang estetik dan tergamifikasi.
 
-Currently, two official plugins are available:
+![Isomer Think Banner](https://via.placeholder.com/1200x400.png?text=Isomer+Think+Preview)
+*(Ganti link gambar di atas dengan screenshot aplikasi asli Anda nanti)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🌟 Fitur Utama
 
-## React Compiler
+Aplikasi ini dibangun dengan filosofi **Local-First** (data tersimpan aman di laptop Anda) dan **Gamified Productivity**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🎓 Manajemen Akademik
+- **Sistem Semester & Mata Kuliah:** Organisasi rapi per semester.
+- **Silabus Pintar:** Jadwal pertemuan otomatis (+7 hari), checklist materi, dan integrasi tugas per pertemuan.
+- **File Vault:** Simpan materi (PDF/PPT) terorganisir per mata kuliah.
+- **Manajemen Tugas:** To-do list dengan deadline, prioritas, dan lampiran file.
 
-## Expanding the ESLint configuration
+### ⚡ Produktivitas & Belajar Aktif
+- **Focus Mode (Pomodoro):** Timer fokus dengan preset (25m, 50m) atau manual. Terintegrasi dengan XP.
+- **Flashcards (Hafalan):** Metode *Active Recall* dengan mode belajar kartu bolak-balik (Flip Card) dan sistem pengacakan (Shuffle).
+- **Catatan (Notes):** Editor teks simpel untuk merangkum materi kuliah.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🎮 Gamifikasi (Level Up!)
+- Dapatkan **XP (Experience Points)** setiap kali menyelesaikan tugas, sesi fokus, atau membuat catatan.
+- Naik level dan pantau progres belajar melalui Dashboard yang interaktif.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 💼 Portofolio Karir
+- Lacak proyek koding/freelance Anda.
+- Simpan status pengerjaan dan Tech Stack yang digunakan.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🛡️ Keamanan Data
+- **Offline & Private:** Menggunakan database SQLite lokal.
+- **Backup & Restore:** Fitur bawaan untuk mengamankan seluruh data ke file `.db` dan mengembalikannya kapan saja.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Teknologi (Tech Stack)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Aplikasi ini dibangun menggunakan teknologi web modern yang dibungkus menjadi aplikasi desktop native:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Core:** [Electron](https://www.electronjs.org/) (Main Process)
+- **Frontend:** [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Database:** SQLite + [Prisma ORM](https://www.prisma.io/)
+- **State Management:** Zustand
+- **Charts:** Recharts
+- **Icons:** Lucide React
+
+---
+
+## 🚀 Cara Menjalankan (Development)
+
+Pastikan Anda sudah menginstall **Node.js** dan **Git**.
+
+1.  **Clone Repository**
+    ```bash
+    git clone [https://github.com/Syaif05/Isomer-think.git](https://github.com/Syaif05/Isomer-think.git)
+    cd Isomer-think
+    ```
+
+2.  **Install Dependencies**
+    ```bash
+    npm install
+    ```
+
+3.  **Setup Database**
+    ```bash
+    npx prisma generate
+    npx prisma migrate dev --name init
+    ```
+
+4.  **Jalankan Aplikasi**
+    ```bash
+    npm run dev
+    ```
+
+---
+
+## 📦 Cara Build Installer (.exe)
+
+Untuk membuat file installer Windows yang siap didistribusikan:
+
+1.  Pastikan tidak ada error di mode dev.
+2.  Jalankan perintah build:
+    ```bash
+    npm run build
+    ```
+3.  Installer akan muncul di folder: `release/`
+
+---
+
+## 📝 Lisensi
+
+Dibuat dengan ❤️ oleh **Syaifulloh**.
+Project ini bersifat Open Source di bawah lisensi MIT.
