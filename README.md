@@ -1,50 +1,49 @@
-# Isomer Think 🧠
+# ⬢ Isomer Think
 
-> **"Meja Belajar Digital" untuk Mahasiswa Modern.**
-> Kelola kuliah, tugas, materi, dan karir dalam satu aplikasi desktop yang estetik dan tergamifikasi.
+> **"Second Brain" untuk Mahasiswa Modern.**
+> Kelola kuliah, silabus, tugas, dan karir dalam satu aplikasi desktop yang estetik, tergamifikasi, dan *local-first*.
 
-![Isomer Think Banner](https://via.placeholder.com/1200x400.png?text=Isomer+Think+Preview)
-*(Ganti link gambar di atas dengan screenshot aplikasi asli Anda nanti)*
+![Isomer Think Dashboard](https://via.placeholder.com/1200x600.png?text=Isomer+Think+Preview)
+*(Ganti link gambar ini dengan screenshot asli aplikasi Anda nanti)*
 
-## 🌟 Fitur Utama
+## 🌟 Fitur Unggulan
 
-Aplikasi ini dibangun dengan filosofi **Local-First** (data tersimpan aman di laptop Anda) dan **Gamified Productivity**.
+Aplikasi ini dirancang untuk mengubah cara mahasiswa mengatur hidup akademik mereka:
 
-### 🎓 Manajemen Akademik
-- **Sistem Semester & Mata Kuliah:** Organisasi rapi per semester.
-- **Silabus Pintar:** Jadwal pertemuan otomatis (+7 hari), checklist materi, dan integrasi tugas per pertemuan.
-- **File Vault:** Simpan materi (PDF/PPT) terorganisir per mata kuliah.
-- **Manajemen Tugas:** To-do list dengan deadline, prioritas, dan lampiran file.
+### 🎓 Akademik & Silabus Pintar
+- **Smart Schedule:** Atur tanggal mulai kuliah, dan aplikasi akan otomatis membuat jadwal 14 pertemuan untuk satu semester.
+- **Syllabus Tracker:** Checklist pertemuan mingguan. Setiap ceklis menambah progress bar semester.
+- **Materi & Tugas Terintegrasi:** Upload materi atau buat tugas langsung di dalam popup pertemuan spesifik (Misal: Tugas untuk Pertemuan 3).
 
-### ⚡ Produktivitas & Belajar Aktif
-- **Focus Mode (Pomodoro):** Timer fokus dengan preset (25m, 50m) atau manual. Terintegrasi dengan XP.
-- **Flashcards (Hafalan):** Metode *Active Recall* dengan mode belajar kartu bolak-balik (Flip Card) dan sistem pengacakan (Shuffle).
-- **Catatan (Notes):** Editor teks simpel untuk merangkum materi kuliah.
+### ⚡ Produktivitas & Gamifikasi
+- **Focus Mode (Pomodoro):** Timer fokus bawaan. Setiap menit fokus dikonversi menjadi XP.
+- **Flashcards (Hafalan):** Mode belajar kartu bolak-balik (Flip Card) untuk menghafal materi ujian.
+- **Sistem Level:** Dapatkan XP dari menyelesaikan tugas, mencatat, atau fokus. Naikkan level dari "Novice" hingga "Expert".
 
-### 🎮 Gamifikasi (Level Up!)
-- Dapatkan **XP (Experience Points)** setiap kali menyelesaikan tugas, sesi fokus, atau membuat catatan.
-- Naik level dan pantau progres belajar melalui Dashboard yang interaktif.
+### 🤝 Share & Kolaborasi Offline
+- **Export Template (.istpl):** Bagikan struktur semester Anda (lengkap dengan materi dan catatan) ke teman sebagai satu file terenkripsi.
+- **Smart Import:** Teman bisa mengimpor template tersebut. Sistem akan mendeteksi konflik dan menawarkan opsi "Gabungkan" atau "Buat Baru".
 
 ### 💼 Portofolio Karir
-- Lacak proyek koding/freelance Anda.
-- Simpan status pengerjaan dan Tech Stack yang digunakan.
+- **Project Tracker:** Manajemen proyek koding/freelance dengan status pengerjaan.
 
-### 🛡️ Keamanan Data
-- **Offline & Private:** Menggunakan database SQLite lokal.
-- **Backup & Restore:** Fitur bawaan untuk mengamankan seluruh data ke file `.db` dan mengembalikannya kapan saja.
+### 🛡️ Keamanan & Privasi
+- **100% Local-First:** Database SQLite tersimpan aman di laptop Anda. Tidak ada data yang dikirim ke cloud.
+- **Backup & Restore:** Fitur bawaan untuk mengamankan seluruh data ke file `.db`.
+- **Secure Delete:** Menghapus data penting memerlukan konfirmasi kode OTP 6-digit.
 
 ---
 
 ## 🛠️ Teknologi (Tech Stack)
 
-Aplikasi ini dibangun menggunakan teknologi web modern yang dibungkus menjadi aplikasi desktop native:
+Dibangun dengan teknologi web modern yang dibungkus menjadi aplikasi desktop native performa tinggi:
 
 - **Core:** [Electron](https://www.electronjs.org/) (Main Process)
 - **Frontend:** [React](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
+- **Language:** TypeScript (Strict Mode)
+- **Styling:** Tailwind CSS + Framer Motion (Animations)
 - **Database:** SQLite + [Prisma ORM](https://www.prisma.io/)
-- **State Management:** Zustand
+- **State Management:** Zustand (Persisted Store)
 - **Charts:** Recharts
 - **Icons:** Lucide React
 
@@ -94,4 +93,4 @@ Untuk membuat file installer Windows yang siap didistribusikan:
 ## 📝 Lisensi
 
 Dibuat dengan ❤️ oleh **Syaifulloh**.
-Project ini bersifat Open Source di bawah lisensi MIT.
+Project ini bersifat Open Source.

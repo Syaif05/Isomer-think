@@ -4,19 +4,26 @@ import { prisma } from './database'
 export const academyService = {
   getContainers: async () => {
     return await prisma.container.findMany({
-      include: { 
-        subjects: {
-          include: {
-            syllabus: true // TAMBAHKAN INI: Agar kita bisa hitung progress
-          }
-        } 
-      },
+      include: { subjects: true },
       orderBy: { createdAt: 'desc' }
     })
   },
 
   createContainer: async (title: string, type: string = "SEMESTER") => {
     return await prisma.container.create({ data: { title, type } })
+  },
+
+  updateContainer: async (id: string, title: string) => {
+    return await prisma.container.update({
+      where: { id },
+      data: { title }
+    })
+  },
+
+  deleteContainer: async (id: string) => {
+    return await prisma.container.delete({
+      where: { id }
+    })
   },
 
   createSubject: async (containerId: string, title: string) => {
@@ -28,30 +35,37 @@ export const academyService = {
   },
 
   getSubjectDetails: async (subjectId: string) => {
-    // 1. Cek Duplikat (FIXED: Order by WEEK, bukan createdAt)
-    const allSyllabus = await prisma.syllabusItem.findMany({
-      where: { subjectId },
-      orderBy: { week: 'asc' } 
-    });
-
-    const seenWeeks = new Set();
-    const duplicatesIds: string[] = [];
-
-    for (const item of allSyllabus) {
-      if (seenWeeks.has(item.week)) {
-        duplicatesIds.push(item.id);
-      } else {
-        seenWeeks.add(item.week);
-      }
-    }
-
-    if (duplicatesIds.length > 0) {
-      await prisma.syllabusItem.deleteMany({
-        where: { id: { in: duplicatesIds } }
+    // --- FITUR AUTO-CLEANER (NON-BLOCKING) ---
+    // Kita bungkus try-catch agar jika timeout, aplikasi TIDAK CRASH.
+    // User tetap bisa melihat data, pembersihan akan dicoba lagi nanti.
+    try {
+      const allSyllabus = await prisma.syllabusItem.findMany({
+        where: { subjectId },
+        orderBy: { week: 'asc' } 
       });
-    }
 
-    // 2. Cek Kosong & Generate
+      const seenWeeks = new Set();
+      const duplicatesIds: string[] = [];
+
+      for (const item of allSyllabus) {
+        if (seenWeeks.has(item.week)) {
+          duplicatesIds.push(item.id);
+        } else {
+          seenWeeks.add(item.week);
+        }
+      }
+
+      if (duplicatesIds.length > 0) {
+        await prisma.syllabusItem.deleteMany({
+          where: { id: { in: duplicatesIds } }
+        });
+      }
+    } catch (error) {
+      console.warn("⚠️ Gagal membersihkan duplikat (Database Sibuk). Akan dicoba lagi nanti.", error);
+      // Lanjut ke bawah, jangan throw error!
+    }
+    // -------------------------------------------
+
     const syllabusCount = await prisma.syllabusItem.count({ where: { subjectId } });
     const gradesCount = await prisma.gradeComponent.count({ where: { subjectId } });
 
@@ -75,13 +89,25 @@ export const academyService = {
       await Promise.all(gradeData.map(data => prisma.gradeComponent.create({ data })))
     }
 
-    // 3. Return Data
     return await prisma.subject.findUnique({
       where: { id: subjectId },
       include: {
         grades: true,
         syllabus: { orderBy: { week: 'asc' } }
       }
+    })
+  },
+
+  updateSubjectTitle: async (id: string, title: string) => {
+    return await prisma.subject.update({
+      where: { id },
+      data: { title }
+    })
+  },
+
+  deleteSubject: async (id: string) => {
+    return await prisma.subject.delete({
+      where: { id }
     })
   },
 
